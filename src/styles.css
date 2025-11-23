@@ -1,0 +1,243 @@
+/* === GLOBAL === */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+
+  /* Soft blue gradient background */
+  background: linear-gradient(
+    to bottom right,
+    #4a90e2,
+    #6bb4ff,
+    #a7d8ff
+  );
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: 1400px;   /* DIBESARKAN */
+  margin: auto;
+  padding: 20px;
+}
+
+/* === TITLE === */
+h1 {
+  margin-bottom: 5px;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #eef6ff;
+}
+
+/* === GRID === */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  width: 100%;
+  max-width: 1350px;   /* CARD LEBIH PANJANG */
+  margin: auto;
+}
+
+/* === CARD === */
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 25px;
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+
+  border: 1px solid rgba(255,255,255,0.5);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+
+  /* DIBESARKAN */
+  min-width: 600px;
+  min-height: 380px;
+}
+
+.card input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #bcd4ff;
+  background: #f7faff;
+}
+
+.card input:focus {
+  outline: none;
+  border: 1px solid #4a90e2;
+  box-shadow: 0 0 6px rgba(74, 144, 226, 0.5);
+}
+
+/* === BUTTON === */
+.card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  cursor: pointer;
+
+  /* gradient blue button */
+  background: linear-gradient(
+    to right,
+    #4a90e2,
+    #6bb4ff
+  );
+  color: white;
+
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+
+  transition: 0.25s;
+}
+
+.card button:hover {
+  background: linear-gradient(
+    to right,
+    #3b7ac4,
+    #5da7f8
+  );
+  transform: translateY(-2px);
+}
+
+/* === TABLE === */
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.95);
+
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.books-table thead {
+  background: linear-gradient(to right, #4a90e2, #6bb4ff);
+  color: white;
+}
+
+.books-table th,
+.books-table td {
+  padding: 12px;
+  border-bottom: 1px solid #d6e6ff;
+  text-align: left;
+}
+
+/* === ICONS === */
+.edit:hover {
+  color: #f7b500;
+}
+
+.delete:hover {
+  color: #ff4d4d;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 16px;
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .books-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .card input {
+    padding: 8px;
+  }
+
+  .card button {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+/* === MODAL OVERLAY === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+}
+
+/* === MODAL BOX === */
+.modal {
+  background: white;
+  width: 350px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* === DETAIL TABLE === */
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.detail-table th {
+  text-align: left;
+  width: 40%;
+  background: #e3f0ff;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.detail-table td {
+  padding: 8px;
+  background: #f7faff;
+  border-radius: 6px;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: #2e8bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  background: #1471e6;
+}
+
+/* MODAL ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
